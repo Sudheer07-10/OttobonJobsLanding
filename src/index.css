@@ -1,0 +1,114 @@
+@import "tailwindcss";
+
+@theme {
+  --color-brand-yellow: #D9F850;
+  --color-brand-black: #000000;
+  --color-brand-white: #FFFFFF;
+  --color-brand-gray: #F3F4F6;
+  --color-brand-purple: #E0D4FC;
+
+  --font-sans: 'Space Grotesk', sans-serif;
+  --font-serif: ui-serif, Georgia, Cambria, "Times New Roman", Times, serif;
+
+  --font-arizona-flare-condensed: 'Playfair Display', ui-serif, Georgia, Cambria, "Times New Roman", Times, serif;
+
+  --color-brand-green: #2ED16A;
+  --color-brand-beige: #F3F1EB;
+}
+
+@utility font-family-arizona-flare-condensed {
+  font-family: var(--font-arizona-flare-condensed);
+}
+
+@layer base {
+  body {
+    @apply font-sans antialiased text-black;
+    background-color: #ffffff;
+    background-image:
+      radial-gradient(at 0% 0%, hsla(328, 100%, 74%, 0.4) 0px, transparent 50%),
+      radial-gradient(at 100% 0%, hsla(55, 100%, 80%, 0.4) 0px, transparent 50%),
+      radial-gradient(at 100% 100%, hsla(189, 100%, 76%, 0.4) 0px, transparent 50%),
+      radial-gradient(at 0% 100%, hsla(240, 100%, 85%, 0.4) 0px, transparent 50%);
+    background-attachment: fixed;
+    background-size: 100% 100%;
+  }
+}
+
+/* Nav Link Hover Effect */
+.nav-link-effect {
+  position: relative;
+  display: block;
+  text-transform: uppercase;
+  padding: 8px 16px;
+  text-decoration: none;
+  color: rgba(255, 255, 255, 0.7);
+  font-family: sans-serif;
+  font-size: 14px;
+  font-weight: 500;
+  transition: 0.5s;
+  z-index: 1;
+}
+
+.nav-link-effect:before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  border-top: 1px solid white;
+  border-bottom: 1px solid white;
+  transform: scaleY(2);
+  opacity: 0;
+  transition: 0.3s;
+}
+
+.nav-link-effect:after {
+  content: '';
+  position: absolute;
+  top: 1px;
+  left: 0;
+  width: 100%;
+  height: calc(100% - 2px);
+  background-color: white;
+  transform: scale(0);
+  opacity: 0;
+  transition: 0.3s;
+  z-index: -1;
+}
+
+.nav-link-effect:hover {
+  color: black;
+}
+
+.nav-link-effect:hover:before {
+  transform: scaleY(1);
+  opacity: 1;
+}
+
+.nav-link-effect:hover:after {
+  transform: scaleY(1);
+  opacity: 1;
+}
+
+/* Lenis Smooth Scroll */
+html.lenis,
+html.lenis body {
+  height: auto;
+}
+
+.lenis.lenis-smooth {
+  scroll-behavior: auto !important;
+}
+
+.lenis.lenis-smooth [data-lenis-prevent] {
+  overscroll-behavior: contain;
+}
+
+.lenis.lenis-stopped {
+  overflow: hidden;
+}
+
+.lenis.lenis-scrolling iframe {
+  pointer-events: none;
+}
